@@ -1,0 +1,26 @@
+name: Save prices
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the new hours and work out the answer so far
+        run: python3 event_beta_answer.py huang-leaves-nvda.json > huang-leaves-nvda.answer.json
+      - name: Save them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add huang-leaves-nvda.csv huang-leaves-nvda.answer.json
+          git diff --cached --quiet || git commit -m "Prices until $(date -u +'%-d %B %Y')"
+          git push
+      - name: Check the answer that stands on Seer
+        run: python3 reality.py huang-leaves-nvda.json huang-leaves-nvda.answer.json
