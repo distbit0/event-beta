@@ -47,5 +47,6 @@ def what_to_do(standing: int | None, answer: dict) -> str | None:
 
 if __name__ == "__main__":
     market, answer = (json.loads(Path(path).read_text()) for path in sys.argv[1:3])
-    if "question" in market and (task := what_to_do(standing_answer(market["question"]), answer)):
+    question = market["question"]
+    if question["id"] and (task := what_to_do(standing_answer(question), answer)):  # no id until the market is made
         sys.exit(f"{task} The standing answer becomes final 3.5 days after it was given.")

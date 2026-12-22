@@ -8,7 +8,7 @@ The answer starts from a guess, 85. Each move in Polymarket's odds that he leave
 
 Both are averages over whole hours, in UTC.
 
-- **Odds:** Yes in [Polymarket's market on his leaving by 31 December 2027](https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt) (market 7287079), averaged over the five-minute prices in its history (`data-api.polymarket.com/v2/prices-history`, `bucketSeconds=300`). From the hour in which Polymarket closes the market (`closedTime` in its API), the odds are what a Yes share pays: 1 if he left and 0 if he didn't.
+- **Odds:** Yes in [Polymarket's market on his leaving by 31 December 2027](https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt) (market 7287079), averaged over the five-minute prices in its history (`data-api.polymarket.com/v2/prices-history`, `bucketSeconds=300`). From the hour in which Polymarket closes the market (`closedTime` in its API), the odds are what a Yes share pays, 1 or 0. So Polymarket's rules decide what counts as leaving.
 - **Price:** the NVDA perpetual on Hyperliquid (`xyz:NVDA`), averaged over the opens of the four quarter-hour candles that start in the hour. It trades around the clock.
 
 [huang-leaves-nvda.csv](https://github.com/distbit0/event-beta/blob/main/huang-leaves-nvda.csv) keeps both from 30 December 2026, two days before the reading starts, and gets the new hours every day. Polymarket deletes its five-minute prices after about 60 days and Hyperliquid its quarter-hour candles after 52. Until then anyone can check the file, and where it differs from the sources, the sources count.
@@ -35,7 +35,7 @@ Both are averages over whole hours, in UTC.
 
 ## The guess
 
-It only steadies the answer. With a guess of 100, a true fall of 15% would settle at 72 if he leaves from odds of 35% and at 92 if he doesn't. With 85 it settles at 85 both times. If the guess is 5 points off, the answer ends about 9 points away from it if he leaves and 3 if he doesn't, and is still right on average.
+It only steadies the answer. Suppose the result comes all at once, from odds of 35%, and the true fall is 15%. With a guess of 100 the answer would be 72 if he leaves and 92 if he doesn't. With 85 it is 85 both times. If the guess is 5 points off, the answer ends about 9 points away from it if he leaves and 3 if he doesn't, and is still right on average.
 
 85 is about the average of three estimates. His exit in November 2026 lowered the price by 10%, scaled to a full move in the odds. His return raised it by 20%, which in reverse is a fall of 17%. From then until 22 December the price fell by 16% per full move in the odds, with a 90% range from 3 to 28%.
 

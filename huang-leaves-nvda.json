@@ -5,5 +5,6 @@
   "asset": { "hyperliquid": "xyz:NVDA" },
   "reading_starts": "2027-01-01T00:00:00+00:00",
   "reach_hours": 2,
-  "guess": 85
+  "guess": 85,
+  "question": { "rpc": "https://rpc.gnosischain.com", "reality": "0xE78996A233895bE74a66F451f1019cA9734205cc", "id": null }
 }
