@@ -11,7 +11,7 @@ Both are averages over whole hours, in UTC.
 - **Odds:** Yes in [Polymarket's market on his leaving by 31 December 2027](https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt) (market 7287079), averaged over the five-minute prices in its history (`data-api.polymarket.com/v2/prices-history`, `bucketSeconds=300`). An hour that the history misses gets the average price of its trades, weighted by size (`data-api.polymarket.com/v2/trades`), where No at 64 cents counts as Yes at 36. From the hour in which Polymarket closes the market (`closedTime` in its API), the odds are what a Yes share pays, 1 or 0. So Polymarket's rules decide what counts as leaving.
 - **Price:** the NVDA perpetual on Hyperliquid (`xyz:NVDA`), averaged over the opens of the four quarter-hour candles that start in the hour. It trades around the clock.
 
-[huang-leaves-nvda.csv](https://github.com/distbit0/event-beta/blob/main/huang-leaves-nvda.csv) keeps both from 30 December 2026, two days before the reading starts, and gets the new hours every day. Polymarket deletes its five-minute prices after about 60 days and Hyperliquid its quarter-hour candles after 52. Until then anyone can check the file, and where it differs from the sources, the sources count.
+[huang-leaves-nvda.csv](https://github.com/distbit0/event-beta/blob/main/huang-leaves-nvda.csv) keeps both from 30 December 2026, two days before the reading starts, and gets the new hours every day. Polymarket deletes its five-minute prices after about 60 days and Hyperliquid its quarter-hour candles after 52. Until then anyone can check the file, and where it differs from the sources, the sources count. Only an hour filled in from trades stays as it is, even if the history gets it later.
 
 ## Answer
 
