@@ -4,8 +4,8 @@
 
 The market's rule page states the rule. In short: the answer is how much the asset moved per movement of the odds. Each
 move of the odds is compared with the asset's move over a window that starts a few hours earlier and ends a few hours
-later, because the two don't react at the same time. If the odds moved less than fair odds do on average, a guess that
-was fixed before the reading started stands in for what is missing.
+later, because the two don't react at the same time. If the odds moved less than fair odds do on average, there is
+little to measure, and the answer is a weighted average of that and a guess that was fixed before the reading started.
 
 Polymarket and Hyperliquid forget their prices after about 60 and 52 days. Every run therefore adds the hours since the
 last one to huang-leaves-nvda.csv, so run it at least once a month until the event is decided. It prints the answer so
@@ -65,8 +65,8 @@ def measured_answer(
 ) -> float:
     """The asset's price if the event happens, in percent of its price if it doesn't.
 
-    On their way to 0 or 1, fair odds make p (1 - p) of squared movement on average. The guess stands in for the asset's
-    moves over whatever these odds made less than that. If they made more, as real ones often do, it doesn't count.
+    On their way to 0 or 1, fair odds make p (1 - p) of squared movement on average. If these made that much, as real ones
+    mostly do, the answer is what was measured. If they made 40% of it, it is 40% what was measured and 60% the guess.
     """
     odds_before = median(price for price in odds[:start] if price is not None)
     moves = compared_moves(odds, asset, start, window)
