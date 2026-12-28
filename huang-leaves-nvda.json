@@ -6,5 +6,5 @@
   "reading_starts": "2027-01-01T00:00:00+00:00",
   "window_hours": [4, 2],
   "guess": 85,
-  "question": { "rpc": "https://rpc.gnosischain.com", "reality": "0xE78996A233895bE74a66F451f1019cA9734205cc", "id": null }
+  "question": { "rpc": "https://rpc.gnosischain.com", "reality": "0xE78996A233895bE74a66F451f1019cA9734205cc", "id": "0xadcf0b34dae0bc2e516741dacd07a598c57ece78e124f6b557605dbeae512092" }
 }

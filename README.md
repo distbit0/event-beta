@@ -1,6 +1,6 @@
 # Nvidia's share price if Jensen Huang leaves
 
-This is the rule behind a market on [Seer](https://app.seer.pm). The market forecasts how much Nvidia's share price changes if Jensen Huang leaves again by 31 December 2027: 100 means no change, and 85 means 15% lower than if he stays.
+This is the rule behind [a market on Seer](https://app.seer.pm/markets/100/0x1606c2050fd7171ca8cd6aeaa11397bb415e6128), whose question links to [the version of 26 December 2026](https://github.com/distbit0/event-beta/tree/69014c654542851a571ec8bf000c0be5bf8efab2). The market forecasts how much Nvidia's share price changes if Jensen Huang leaves again by 31 December 2027: 100 means no change, and 85 means 15% lower than if he stays.
 
 The answer is how strongly Nvidia's price moves with Polymarket's odds that he leaves. If it falls by 1.5% when the odds rise by 10 points, a full move of 100 points would take 15% off, so the answer is 85. Every move of the odds counts until Polymarket decides the event. If they have moved too little by then to measure much, the answer is a weighted average of what was measured and a guess of 85.
 
